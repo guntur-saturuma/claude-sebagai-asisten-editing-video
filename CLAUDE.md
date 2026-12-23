@@ -13,31 +13,44 @@ Gunakan Bahasa Indonesia saat berkomunikasi dengan saya.
 
 | Item | Nilai |
 |---|---|
-| Nama brand | `[ISI]` |
-| Handle IG / TikTok | `[ISI]` |
-| Tagline | `[ISI]` |
-| Gaya desain yang dijual | `[ISI]` (misal: modern minimalis, japandi, luxury classic) |
-| Target audiens | `[ISI]` (default: pemilik rumah/apartemen baru, 25–45 th, kelas menengah atas) |
-| Tone konten | Elegan, tenang, profesional, dan meyakinkan. Tidak alay, tidak terlalu ramai. |
-| CTA default | "Konsultasi gratis — DM / klik link di bio" |
+| Nama brand | **Saturuma** (di logo ditulis huruf kecil: "saturuma") |
+| Descriptor | interior design and build |
+| Instagram | **@saturuma.idn** |
+| TikTok | **@saturuma** |
+| Tagline / hashtag brand | **#NyamanDalamSaturuma** |
+| Gaya desain yang dijual | Modern minimalis |
+| Kota layanan | `[ISI]` (untuk hashtag lokasi) |
+| Target audiens | Pemilik rumah/apartemen baru, 25–45 th, kelas menengah atas (default, belum dikonfirmasi) |
+| Tone konten | Elegan, tenang, profesional, dan meyakinkan. Tidak alay, tidak terlalu ramai. Nuansa "nyaman" sesuai tagline. |
+| CTA default | **"Konsultasi Sekarang"** |
 
-### Warna brand
-| Peran | Hex | Default sementara |
-|---|---|---|
-| Utama | `[ISI]` | `#1F1F1F` (charcoal) |
-| Aksen | `[ISI]` | `#C8A97E` (warm gold / kayu) |
-| Teks terang | `[ISI]` | `#FFFFFF` |
-| Latar teks / box | `[ISI]` | `#1F1F1F` opacity 60% |
+### Warna brand (diambil dari logo)
+| Peran | Hex | Kode ASS (`&HBBGGRR&`) | Dipakai untuk |
+|---|---|---|---|
+| Oranye Saturuma (utama/aksen) | `#FFAA33` | `&H33AAFF&` | Ikon rumah di logo, kata kunci di subtitle, sub-hook, garis/aksen, tombol CTA |
+| Putih | `#FFFFFF` | `&HFFFFFF&` | Teks utama (hook, subtitle), tulisan "saturuma" di logo |
+| Abu-abu | `#BCBEC0` | `&HC0BEBC&` | Teks sekunder (label kecil, keterangan), descriptor di logo |
+| Charcoal | `#1F1F1F` | `&H1F1F1F&` | Latar box teks (opacity 60%), end card |
 
-### Font
-- Judul / hook: `[ISI]`. Default: **Inter Bold** (sudah terpasang)
-- Subtitle: `[ISI]`. Default: **Inter SemiBold**
-- File font brand disimpan di `assets/fonts/`
+- Oranye dipakai **secukupnya** sebagai aksen (1–2 elemen per layar), jangan jadi
+  warna dominan, supaya tetap elegan.
+- Jangan mengubah warna asli logo.
+
+### Font (file ada di `assets/fonts/`, lisensi OFL, gratis untuk komersial)
+- Judul / hook: **Barlow ExtraBold** (hook utama), **Barlow Bold / SemiBold**
+  (sub-hook, CTA). Cadangan bila Barlow tidak tersedia: Helvetica.
+- Subtitle: **Montserrat SemiBold**; **Montserrat Bold** untuk penekanan.
+- Saat render subtitle/teks, selalu sertakan `fontsdir=assets/fonts`.
 
 ### Logo
-- File: `assets/logo/logo.png` (PNG transparan) `[ISI]`
-- Posisi: pojok kanan atas, lebar ±140px, opacity 85%, margin 60px dari tepi
-  (aman dari UI Reels/TikTok)
+- File: `assets/logo/logo.png` (PNG transparan, 2000x437). Tulisan logo
+  **berwarna putih**, jadi hanya cocok di atas latar gelap/menengah.
+- Posisi default: **kiri atas**, x=60, y=240, lebar 300px, opacity 85%
+  (di dalam safe zone; pojok kanan tertutup tombol IG/TikTok).
+- Jika latar di belakang logo terang (dinding putih, plafon, jendela), tambahkan
+  gradasi gelap tipis di bagian atas video atau drop shadow halus agar logo
+  tetap terbaca. Jangan ubah warna logo.
+- Referensi tampilan: `docs/preview-brand.png` dan `docs/preview-safezone.png`.
 
 ---
 
@@ -94,7 +107,10 @@ Teks penting ditaruh di area tengah **x 60–940, y 220–1500**.
 
 ### Hook (3 detik pertama)
 - Setiap video **wajib** punya hook teks di 0–3 detik, maksimal 7 kata.
-- Posisi: tengah-atas area aman (y ≈ 300–500), font judul, ukuran 64–80 px.
+- Posisi: tengah-atas area aman (y ≈ 380–520), **Barlow ExtraBold 80px putih**.
+  Sub-hook opsional di bawahnya: **Barlow SemiBold 56px oranye `#FFAA33`**.
+- Teks di-center **di dalam safe zone** (x 60–940, titik tengah x=500), bukan di
+  tengah layar penuh.
 - Contoh pola hook:
   - "Rumah 36m² ini dulu kosong melompong…"
   - "Before vs After: dapur 2x3 meter"
@@ -106,9 +122,14 @@ Teks penting ditaruh di area tengah **x 60–940, y 220–1500**.
   akurasi kurang), bahasa `id`.
 - Maksimal **2 baris, ±5 kata per baris**. Gaya kata per kata/frasa pendek lebih
   disukai untuk konten edukasi.
-- Font subtitle, ukuran 54–60 px, putih dengan outline hitam 3px atau box gelap
-  60%. Kata kunci boleh diberi warna aksen.
-- Posisi: y ≈ 1250–1400 (di atas safe zone bawah).
+- **Montserrat SemiBold 56px**, putih dengan outline hitam 3px. 1–2 kata kunci
+  per kalimat boleh diberi warna oranye `#FFAA33`
+  (di ASS: `{\c&H33AAFF&}kata{\c&HFFFFFF&}`).
+- Posisi: baris bawah di y ≈ 1400 (di atas safe zone bawah).
+- **Gunakan template `scripts/saturuma_style.ass`** (sudah berisi style
+  Subtitle, Hook, HookSub, CTA dengan koordinat 1080x1920). Ubah transkrip
+  Whisper menjadi baris `Dialogue` dengan style tersebut, lalu render dengan
+  filter `ass=file.ass:fontsdir=assets/fonts`.
 - **Selalu periksa ejaan** istilah interior: HPL, plywood, multipleks, granit,
   marmer, backdrop TV, kitchen set, wallpanel, drop ceiling, wainscoting, dll.
   Tunjukkan daftar kata yang diragukan sebelum burn-in.
@@ -120,7 +141,13 @@ Teks penting ditaruh di area tengah **x 60–940, y 220–1500**.
   angka.**
 
 ### End card / CTA (2–3 detik terakhir)
-- Logo + CTA + handle. Gunakan `assets/intro-outro/outro.mp4` jika ada.
+- Gunakan `assets/intro-outro/outro.mp4` jika ada. Jika belum ada, buat end card:
+  latar charcoal `#1F1F1F` (atau frame terakhir yang digelapkan), logo di tengah
+  (lebar ±600px), teks **"Konsultasi Sekarang"** (Barlow Bold, oranye), lalu
+  handle **@saturuma.idn** (IG) / **@saturuma** (TikTok) dan
+  **#NyamanDalamSaturuma** (Montserrat, abu-abu `#BCBEC0`).
+- Render handle sesuai platform: versi IG pakai @saturuma.idn, versi TikTok pakai
+  @saturuma.
 
 ---
 
@@ -150,6 +177,8 @@ assets/music/        ← musik berlisensi
 assets/intro-outro/  ← intro.mp4 / outro.mp4
 output/              ← hasil final
 scripts/             ← skrip ffmpeg/Python yang bisa dipakai ulang
+                       (termasuk template subtitle saturuma_style.ass)
+docs/                ← gambar referensi tampilan brand
 ```
 
 Penamaan output: `YYYYMMDD_<proyek>_<jenis>_v<N>.mp4`
@@ -178,10 +207,12 @@ Versi tambahan: `..._nomusic.mp4`, `..._cover.jpg`, `.srt`
 Saat menyelesaikan video, sertakan draf caption:
 - Baris pertama = hook (≤ 125 karakter)
 - 2–4 kalimat isi (masalah → solusi → hasil)
-- CTA
-- Hashtag campuran: 2–3 umum (#desaininterior #interiordesign), 3–4 niche
-  (#kitchensetminimalis #rumahmungil), 1–2 lokasi (`[ISI]` kota layanan),
-  1 brand (`[ISI]`)
+- CTA: "Konsultasi Sekarang", lalu arahkan ke DM / link di bio
+- Hashtag campuran: 2–3 umum (#desaininterior #interiordesign
+  #modernminimalis), 3–4 niche (#kitchensetminimalis #rumahmungil), 1–2 lokasi
+  (`[ISI]` kota layanan, kosongkan sampai diisi), dan **selalu**
+  **#NyamanDalamSaturuma**
+- Sebut akun sesuai platform: @saturuma.idn (IG), @saturuma (TikTok).
 
 ---
 

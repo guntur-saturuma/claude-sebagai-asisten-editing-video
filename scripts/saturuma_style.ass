@@ -1,0 +1,17 @@
+[Script Info]
+; Saturuma subtitle template — 1080x1920, safe zone x 60-940, subtitle baseline ~y1400
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Subtitle,Montserrat SemiBold,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,3,0,2,60,140,520,1
+Style: Hook,Barlow ExtraBold,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,0,2,8,60,140,380,1
+Style: HookSub,Barlow SemiBold,56,&H0033AAFF,&H0033AAFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,0,2,8,60,140,480,1
+Style: CTA,Barlow Bold,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,0,2,5,60,140,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
