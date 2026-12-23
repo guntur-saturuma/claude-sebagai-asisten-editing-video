@@ -27,13 +27,16 @@ Gunakan Bahasa Indonesia saat berkomunikasi dengan saya.
 ### Warna brand (diambil dari logo)
 | Peran | Hex | Kode ASS (`&HBBGGRR&`) | Dipakai untuk |
 |---|---|---|---|
-| Oranye Saturuma (utama/aksen) | `#FFAA33` | `&H33AAFF&` | Ikon rumah di logo, kata kunci di subtitle, sub-hook, garis/aksen, tombol CTA |
-| Putih | `#FFFFFF` | `&HFFFFFF&` | Teks utama (hook, subtitle), tulisan "saturuma" di logo |
-| Abu-abu | `#BCBEC0` | `&HC0BEBC&` | Teks sekunder (label kecil, keterangan), descriptor di logo |
-| Charcoal | `#1F1F1F` | `&H1F1F1F&` | Latar box teks (opacity 60%), end card |
+| **Biru Saturuma (utama)** | `#14618E` | `&H8E6114&` | Tulisan "saturuma" di logo berwarna, latar end card, box teks/label, bar judul |
+| **Oranye Saturuma (aksen)** | `#FFAA33` | `&H33AAFF&` | Ikon rumah di logo, kata kunci di subtitle, sub-hook, teks CTA |
+| Putih | `#FFFFFF` | `&HFFFFFF&` | Teks utama (hook, subtitle), logo putih |
+| Abu-abu | `#B3B3B3` | `&HB3B3B3&` | Teks sekunder (label kecil, hashtag), descriptor di logo (versi logo putih memakai `#BCBEC0`, anggap setara) |
+| Charcoal | `#1F1F1F` | `&H1F1F1F&` | Gradasi/overlay gelap agar teks putih terbaca di atas footage |
 
-- Oranye dipakai **secukupnya** sebagai aksen (1–2 elemen per layar), jangan jadi
-  warna dominan, supaya tetap elegan.
+- **Biru = warna identitas utama**, oranye = aksen. Komposisi kira-kira:
+  footage (dominan) → biru untuk elemen grafis → oranye untuk 1–2 sorotan per layar.
+- Jangan pakai oranye dan biru sebagai warna teks bertumpuk (teks oranye di atas
+  box biru boleh; teks biru di atas footage gelap tidak terbaca, jangan).
 - Jangan mengubah warna asli logo.
 
 ### Font (file ada di `assets/fonts/`, lisensi OFL, gratis untuk komersial)
@@ -43,14 +46,21 @@ Gunakan Bahasa Indonesia saat berkomunikasi dengan saya.
 - Saat render subtitle/teks, selalu sertakan `fontsdir=assets/fonts`.
 
 ### Logo
-- File: `assets/logo/logo.png` (PNG transparan, 2000x437). Tulisan logo
-  **berwarna putih**, jadi hanya cocok di atas latar gelap/menengah.
+Dua versi (PNG transparan, 2000x437):
+
+| File | Tulisan | Pakai di atas |
+|---|---|---|
+| `assets/logo/logo-white.png` | putih + rumah oranye | latar gelap/menengah, latar biru (end card) |
+| `assets/logo/logo-color.png` | biru + rumah oranye | latar terang (dinding putih, plafon, jendela, latar putih/krem) |
+
+- **Pilih versi berdasarkan kecerahan area di belakang logo.** Cek frame sampel:
+  jika area logo terang, pakai `logo-color.png`; jika gelap/ramai, pakai
+  `logo-white.png`. Jika latar berubah-ubah sepanjang video, pakai
+  `logo-white.png` + gradasi charcoal tipis di bagian atas.
 - Posisi default: **kiri atas**, x=60, y=240, lebar 300px, opacity 85%
   (di dalam safe zone; pojok kanan tertutup tombol IG/TikTok).
-- Jika latar di belakang logo terang (dinding putih, plafon, jendela), tambahkan
-  gradasi gelap tipis di bagian atas video atau drop shadow halus agar logo
-  tetap terbaca. Jangan ubah warna logo.
-- Referensi tampilan: `docs/preview-brand.png` dan `docs/preview-safezone.png`.
+- Referensi tampilan: `docs/preview-brand.png`, `docs/preview-safezone.png`,
+  `docs/preview-endcard.png`, `docs/preview-light.png`.
 
 ---
 
@@ -111,6 +121,10 @@ Teks penting ditaruh di area tengah **x 60–940, y 220–1500**.
   Sub-hook opsional di bawahnya: **Barlow SemiBold 56px oranye `#FFAA33`**.
 - Teks di-center **di dalam safe zone** (x 60–940, titik tengah x=500), bukan di
   tengah layar penuh.
+- **Latar terang** (dinding putih/krem): hook boleh berwarna biru `#14618E`
+  (`{\c&H8E6114&}`), dan sub-hook oranye diberi box biru (ASS `BorderStyle=3`,
+  `OutlineColour=&H008E6114`) karena oranye di atas krem kurang kontras.
+  Lihat `docs/preview-light.png`.
 - Contoh pola hook:
   - "Rumah 36m² ini dulu kosong melompong…"
   - "Before vs After: dapur 2x3 meter"
@@ -142,10 +156,11 @@ Teks penting ditaruh di area tengah **x 60–940, y 220–1500**.
 
 ### End card / CTA (2–3 detik terakhir)
 - Gunakan `assets/intro-outro/outro.mp4` jika ada. Jika belum ada, buat end card:
-  latar charcoal `#1F1F1F` (atau frame terakhir yang digelapkan), logo di tengah
-  (lebar ±600px), teks **"Konsultasi Sekarang"** (Barlow Bold, oranye), lalu
-  handle **@saturuma.idn** (IG) / **@saturuma** (TikTok) dan
-  **#NyamanDalamSaturuma** (Montserrat, abu-abu `#BCBEC0`).
+  latar **biru `#14618E`**, `logo-white.png` di tengah (lebar ±600px), teks
+  **"Konsultasi Sekarang"** (Barlow Bold, oranye), lalu handle
+  **@saturuma.idn** (IG) / **@saturuma** (TikTok) (Montserrat SemiBold, putih)
+  dan **#NyamanDalamSaturuma** (Montserrat, putih 75%). Lihat
+  `docs/preview-endcard.png`.
 - Render handle sesuai platform: versi IG pakai @saturuma.idn, versi TikTok pakai
   @saturuma.
 
