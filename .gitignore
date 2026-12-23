@@ -1,0 +1,13 @@
+# Video & audio files are large: keep them out of git
+raw/*
+!raw/.gitkeep
+output/*
+!output/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+# Except intro/outro & music assets, if you choose to commit them, remove these lines
